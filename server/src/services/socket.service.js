@@ -102,9 +102,13 @@ export const cleanupRoomSocketState = (roomId) => {
 };
 
 export const initSocket = (httpServer) => {
+  const allowedOrigin = (
+    process.env.CLIENT_URL || "http://localhost:5173"
+  ).replace(/\/+$/, "");
+
   const io = new Server(httpServer, {
     cors: {
-      origin: process.env.CLIENT_URL || "http://localhost:5173",
+      origin: allowedOrigin,
       methods: ["GET", "POST"],
       credentials: true,
     },
