@@ -19,14 +19,9 @@ app.set("trust proxy", 1);
 
 app.use(helmet());
 app.use(compression());
-const allowedOrigin = (process.env.CLIENT_URL || "http://localhost:5173").replace(
-  /\/+$/,
-  ""
-);
-
 app.use(
   cors({
-    origin: allowedOrigin,
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
     credentials: true,
   })
 );
