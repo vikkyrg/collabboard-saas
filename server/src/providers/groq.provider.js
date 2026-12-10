@@ -39,7 +39,16 @@ export const generateResponse = async (prompt, context = {}) => {
     console.error("Status:", response.status);
     console.error("Body:", errorBody);
     console.error("────────────────────────");
-    throw new ApiError(502, `Groq API error: ${response.statusText}`);
+    let detail = response.statusText;
+    try {
+      const parsed = JSON.parse(errorBody);
+      if (parsed?.error?.message) {
+        detail = parsed.error.message;
+      }
+    } catch {
+      // keep statusText if body is not JSON
+    }
+    throw new ApiError(502, `Groq API error: ${detail}`);
   }
 
   const data = await response.json();
